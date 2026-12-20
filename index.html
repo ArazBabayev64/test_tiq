@@ -1,94 +1,223 @@
 <!DOCTYPE html>
 <html lang="az">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="/test_tiq/manifest.json">
-  <title>Suallar (305) — test_tiq</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="/test_tiq/shared.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#111827">
+    <title>Avtovağzal st. A. Babayev</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./shared.css">
 </head>
 <body class="min-h-screen flex flex-col">
-  <header class="header-section sticky top-0 z-30 px-4 pt-4 pb-4 shadow-xl">
-    <div class="max-w-2xl mx-auto">
-      <h1 class="text-white font-bold text-xl sm:text-2xl tracking-tight mb-3">Avtovağzal st. A. Babayev</h1>
-      <div class="flex items-center gap-2 mb-3">
-        <div class="relative flex-1">
-          <input id="searchInput" type="text" placeholder="Axtar: sürət, tunel, dielektrik, svetofor..." class="w-full bg-white text-gray-900 placeholder-gray-400 rounded-xl px-3.5 py-2.5 text-sm sm:text-base outline-none" autocomplete="off">
-          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 font-bold text-lg px-1">×</button>
+
+    <header class="header-section sticky top-0 z-30 px-4 pt-4 pb-4 shadow-xl">
+        <div class="max-w-2xl mx-auto">
+            <h1 class="text-white font-bold text-xl sm:text-2xl tracking-tight mb-3">
+                Avtovağzal st. A. Babayev
+            </h1>
+
+            <div class="flex items-center gap-2 mb-3">
+                <div class="relative flex-1">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Axtar: sürət, tunel, dielektrik, svetofor..."
+                        class="w-full bg-white text-gray-900 placeholder-gray-400 rounded-xl px-3.5 py-2.5 text-sm sm:text-base outline-none focus:ring-2 focus:ring-orange-400 shadow-inner"
+                        autocomplete="off"
+                    >
+                    <button
+                        id="clearSearchBtn"
+                        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 font-bold text-lg px-1"
+                        title="Axtarışı təmizlə"
+                    >×</button>
+                </div>
+                <button id="fontDecBtn" class="bg-[#111827] border border-gray-300 text-white rounded-xl px-3.5 py-2.5 font-medium text-sm sm:text-base hover:bg-gray-800 active:bg-gray-700 transition shrink-0" title="Şrifti kiçilt">A−</button>
+                <button id="fontIncBtn" class="bg-[#111827] border border-gray-300 text-white rounded-xl px-3.5 py-2.5 font-medium text-sm sm:text-base hover:bg-gray-800 active:bg-gray-700 transition shrink-0" title="Şrifti böyüt">A+</button>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2">
+                <button id="tabQuestions" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm transition-all bg-white text-gray-900 border border-white shadow truncate">Suallar (305)</button>
+                <button id="tabQuiz" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm transition-all bg-transparent text-white border border-white/80 hover:bg-white/10 truncate">Viktorina</button>
+                <button id="tabGame" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm transition-all bg-transparent text-white border border-white/80 hover:bg-white/10 truncate">Mövzular</button>
+                <a href="./metro-xerite.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm transition-all bg-transparent text-white border border-white/80 hover:bg-white/10 truncate text-center flex items-center justify-center">Bakı xəritəsi</a>
+            </div>
         </div>
-        <button id="fontDecBtn" type="button" class="bg-[#111827] border border-gray-300 text-white rounded-xl px-3.5 py-2.5 font-medium shrink-0">A−</button>
-        <button id="fontIncBtn" type="button" class="bg-[#111827] border border-gray-300 text-white rounded-xl px-3.5 py-2.5 font-medium shrink-0">A+</button>
-      </div>
-      <nav class="grid grid-cols-4 gap-2">
-        <a href="/test_tiq/index.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-white text-gray-900 border border-white text-center truncate">Suallar (305)</a>
-        <a href="/test_tiq/viktorina.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Viktorina</a>
-        <a href="/test_tiq/movzular.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Mövzular</a>
-        <a href="/test_tiq/metro-xerite.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Bakı xəritəsi</a>
-      </nav>
-    </div>
-  </header>
+    </header>
 
-  <main class="flex-1 px-4 py-5 max-w-2xl w-full mx-auto">
-    <div class="flex flex-wrap gap-2 mb-3">
-      <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-orange-500 text-white">Hamısı (305)</button>
-      <button type="button" data-cat="signalling" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-600">İşarəvermə (1–180)</button>
-      <button type="button" data-cat="tunnel_safety" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-600">Tunelə keçid, ƏM və YTX (181–305)</button>
-    </div>
-    <p id="statusText" class="text-slate-400 text-sm mb-3">Sualın adına toxunun, variantlar açılsın.</p>
-    <div id="questionsContainer" class="flex flex-col gap-3"></div>
-  </main>
+    <main class="flex-1 px-4 py-5 max-w-2xl w-full mx-auto">
+        <section id="questionsSection">
+            <div id="categoryFilterBar" class="flex flex-wrap gap-2 mb-3">
+                <button type="button" data-cat="all" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-orange-500 text-white transition">Hamısı (305)</button>
+                <button type="button" data-cat="signalling" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-600 hover:bg-slate-700 transition">İşarəvermə (1–180)</button>
+                <button type="button" data-cat="tunnel_safety" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-600 hover:bg-slate-700 transition">Tunelə keçid, ƏM və YTX (181–305)</button>
+            </div>
 
-  <script src="/test_tiq/data-questions.js"></script>
-  <script src="/test_tiq/shared.js"></script>
-  <script>
-    let currentCat = "all";
-    const qBox = document.getElementById("questionsContainer");
-    const sInput = document.getElementById("searchInput");
-    const clearBtn = document.getElementById("clearSearchBtn");
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <p id="searchStatusText" class="text-slate-400 leading-snug" style="font-size: 0.9em;">Sualın adına toxunun, variantlar açılsın. Düzgün cavab yaşıl rənglə işarələnib.</p>
+                <span id="wrongCountHint" class="hidden shrink-0 text-xs font-semibold bg-red-500/20 text-red-300 border border-red-500/40 px-2.5 py-1 rounded-full">Səhv: 0</span>
+            </div>
 
-    function renderQuestions(query = "") {
-      const q = query.trim().toLowerCase();
-      clearBtn.classList.toggle("hidden", !query.length);
-      const source = Array.isArray(window.questionsData) ? window.questionsData : [];
-      const list = source.filter(item =>
-        (currentCat === "all" || item.cat === currentCat) &&
-        (!q || `${item.id}. ${item.q}`.toLowerCase().includes(q) || item.o.some(o => o.toLowerCase().includes(q)))
-      );
-      document.getElementById("statusText").textContent = `Göstərilir: ${list.length} sual`;
-      qBox.innerHTML = list.length
-        ? list.map(item => `
-            <details class="q-card" ${q ? "open" : ""}>
-              <summary class="cursor-pointer px-4 py-3.5 font-medium text-white">${highlightSearchTerm(`${item.id}. ${item.q}`, query)}</summary>
-              <div class="px-4 pb-4 pt-2 border-t border-slate-700/70 space-y-2">
-                ${item.o.map((opt, i) => {
-                  const ok = LETTERS[i] === item.a;
-                  return `<div class="p-2.5 rounded-xl ${ok ? "bg-green-900/35 border border-green-500/70 text-green-100" : "bg-slate-900/50 border border-slate-700/60 text-slate-300"}"><strong>${LETTERS[i]}.</strong> ${highlightSearchTerm(opt, query)}</div>`;
-                }).join("")}
-              </div>
-            </details>
-          `).join("")
-        : `<div class="text-center py-8 text-slate-400 bg-slate-900/60 rounded-xl border border-slate-700">Axtarışa uyğun sual tapılmadı.</div>`;
-    }
+            <div id="questionsContainer" class="flex flex-col gap-3"></div>
+            <div id="noResultsMsg" class="hidden text-center py-10 text-slate-400 bg-[#1e293b]/60 rounded-2xl border border-slate-700 mt-3">Axtarışınıza uyğun sual və ya cavab tapılmadı.</div>
 
-    document.querySelectorAll(".cat-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentCat = btn.dataset.cat;
-        document.querySelectorAll(".cat-btn").forEach(b => {
-          b.className = "cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-600";
-        });
-        btn.className = "cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-orange-500 text-white";
-        renderQuestions(sInput.value);
-      });
-    });
+            <footer class="mt-6 pt-2 text-slate-400 leading-relaxed" style="font-size: 0.85em;">1–305 nömrəli suallar və cavab açarı yüklənmiş test vərəqlərinə əsasən hazırlanıb. Rəqəmlər qırmızı ilə vurğulanıb.</footer>
+        </section>
 
-    clearBtn.addEventListener("click", () => {
-      sInput.value = "";
-      renderQuestions("");
-      sInput.focus();
-    });
-    sInput.addEventListener("input", e => renderQuestions(e.target.value));
-    renderQuestions();
-  </script>
+        <section id="quizSection" class="hidden">
+            <div id="quizSetupView" class="space-y-4">
+                <div class="q-card p-5">
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                        <div>
+                            <h2 class="text-white font-bold text-lg">Viktorina rejimini seçin</h2>
+                            <p class="text-slate-400 text-xs mt-0.5">3 can (♥), kombo bonusu, 50/50 və səs effektləri</p>
+                        </div>
+                        <button id="soundToggleBtn" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-800 border border-slate-600 text-white hover:bg-slate-700 transition">🔊 Səs: ON</button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 my-4">
+                        <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3">
+                            <div class="text-xs text-slate-400">Rekord (Best Score)</div>
+                            <div id="bestScoreSetup" class="text-xl font-bold text-orange-400 mt-0.5">0 xal</div>
+                        </div>
+                        <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3">
+                            <div class="text-xs text-slate-400">Cari Rütbə</div>
+                            <div id="rankSetup" class="text-sm sm:text-base font-bold text-green-400 mt-1">Stajçı</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Kateqoriya</div>
+                        <select id="quizCategorySelect" class="w-full bg-slate-900 text-white border border-slate-600 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-orange-400">
+                            <option value="all">Bütün suallar (1–305)</option>
+                            <option value="signalling">İşarəvermə (1–180)</option>
+                            <option value="tunnel_safety">Tunelə keçid, ƏM və YTX (181–305)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Sual taymeri</div>
+                        <div id="timerSelector" class="grid grid-cols-4 gap-2">
+                            <button type="button" data-timer="20" class="timer-opt py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-600 bg-slate-800 text-slate-200 transition">20 san</button>
+                            <button type="button" data-timer="30" class="timer-opt py-2 rounded-xl text-xs sm:text-sm font-semibold border border-orange-500 bg-orange-500/20 text-orange-300 transition">30 san</button>
+                            <button type="button" data-timer="45" class="timer-opt py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-600 bg-slate-800 text-slate-200 transition">45 san</button>
+                            <button type="button" data-timer="0" class="timer-opt py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-600 bg-slate-800 text-slate-200 transition">Limitsiz</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-3">
+                        <button id="startRandom20Btn" class="w-full text-left px-4 py-4 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 transition flex items-center justify-between">
+                            <div>
+                                <div class="text-white font-semibold">Təsadüfi 20 sual</div>
+                                <div class="text-slate-400 text-xs mt-0.5">Seçilmiş kateqoriyadan qarışıq 20 test sualı</div>
+                            </div>
+                            <span class="text-orange-400 font-bold text-lg">→</span>
+                        </button>
+
+                        <button id="startAllBtn" class="w-full text-left px-4 py-4 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 transition flex items-center justify-between">
+                            <div>
+                                <div id="startAllTitle" class="text-white font-semibold">Bütün suallar (305)</div>
+                                <div class="text-slate-400 text-xs mt-0.5">Seçilmiş kateqoriyanın tam sınağı</div>
+                            </div>
+                            <span class="text-orange-400 font-bold text-lg">→</span>
+                        </button>
+
+                        <button id="startWrongBtn" class="w-full text-left px-4 py-4 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 transition flex items-center justify-between disabled:opacity-50 disabled:cursor-not-allowed">
+                            <div>
+                                <div class="text-white font-semibold flex items-center gap-2">
+                                    Səhv etdiklərim
+                                    <span id="wrongBadgeSetup" class="text-xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/40">0</span>
+                                </div>
+                                <div class="text-slate-400 text-xs mt-0.5">Yalnız əvvəl səhv cavab verdiyiniz sualları təkrarlayın</div>
+                            </div>
+                            <span class="text-orange-400 font-bold text-lg">→</span>
+                        </button>
+                    </div>
+
+                    <div id="clearWrongWrap" class="hidden mt-4 pt-3 border-t border-slate-700 text-right">
+                        <button id="clearWrongBtn" class="text-xs text-slate-400 hover:text-red-400 underline transition">Səhvlər siyahısını sıfırla</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quizActiveView" class="hidden">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <button id="backToMenuBtn" class="text-xs sm:text-sm text-slate-300 hover:text-white bg-slate-800 px-3 py-1.5 rounded-full border border-slate-600 transition">← Rejimlər</button>
+                    <div class="flex items-center gap-2">
+                        <span id="livesDisplay" class="text-red-400 font-bold tracking-widest text-sm sm:text-base">♥♥♥</span>
+                        <span id="timerDisplay" class="bg-slate-800 text-slate-200 border border-slate-600 px-2.5 py-1 rounded-full font-bold text-xs sm:text-sm">30s</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span id="comboBadge" class="hidden bg-green-500/20 text-green-300 border border-green-500/40 px-2.5 py-1 rounded-full font-bold text-xs">x2</span>
+                        <span id="quizScoreBadge" class="bg-orange-500/20 text-orange-300 border border-orange-500/40 px-3 py-1 rounded-full font-semibold text-xs sm:text-sm">0 xal</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+                    <span id="quizProgressText">Sual 1 / 20</span>
+                    <span id="liveRankText" class="text-green-400 font-semibold">Rütbə: Stajçı</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-4">
+                    <div id="quizProgressBar" class="h-full bg-orange-500 transition-all duration-300" style="width: 0%;"></div>
+                </div>
+
+                <div class="q-card p-4 sm:p-5 mb-4">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div id="quizQuestionMeta" class="text-xs font-semibold uppercase tracking-wider text-orange-400">Sual #1</div>
+                        <button id="fiftyFiftyBtn" type="button" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/50 hover:bg-indigo-500/30 disabled:opacity-40 disabled:cursor-not-allowed transition">50/50</button>
+                    </div>
+                    <h2 id="quizQuestionText" class="text-white font-semibold leading-relaxed mb-4" style="font-size: 1.08em;">Sual mətni...</h2>
+                    <div id="quizOptionsContainer" class="flex flex-col gap-2.5"></div>
+                    <div id="quizFeedbackBox" class="hidden mt-4 p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-200 leading-relaxed" style="font-size: 0.93em;"></div>
+                </div>
+
+                <button id="nextQuestionBtn" class="hidden w-full bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-semibold py-3.5 rounded-xl shadow-lg transition">Növbəti sual →</button>
+            </div>
+
+            <div id="quizResultView" class="hidden q-card p-6 text-center">
+                <div id="resultEmoji" class="text-5xl mb-2">🏆</div>
+                <h2 id="resultTitle" class="text-2xl font-bold text-white mb-1">Viktorina bitdi!</h2>
+                <div id="resultRankBadge" class="inline-block px-4 py-1 rounded-full bg-green-500/20 text-green-300 border border-green-500/50 font-bold text-sm mb-3">Rütbə: Stajçı</div>
+                <p id="resultSummaryText" class="text-slate-300 mb-5 leading-relaxed">Nəticəniz hesablandı.</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-md mx-auto mb-6">
+                    <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-700"><div class="text-xs text-slate-400 mb-1">Xal</div><div id="resScore" class="text-xl font-bold text-orange-400">0</div></div>
+                    <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-700"><div class="text-xs text-slate-400 mb-1">Rekord</div><div id="resBest" class="text-xl font-bold text-yellow-400">0</div></div>
+                    <div class="bg-green-950/50 rounded-xl p-3 border border-green-700/60"><div class="text-xs text-green-300 mb-1">Düz</div><div id="resCorrect" class="text-xl font-bold text-green-400">0</div></div>
+                    <div class="bg-red-950/50 rounded-xl p-3 border border-red-700/60"><div class="text-xs text-red-300 mb-1">Səhv</div><div id="resWrong" class="text-xl font-bold text-red-400">0</div></div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+                    <button id="retryWrongFromResultBtn" class="hidden px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-full shadow transition">Səhvləri təkrarla</button>
+                    <button id="backToSetupFromResultBtn" class="px-6 py-3 bg-white text-gray-900 hover:bg-gray-100 font-bold rounded-full shadow transition">Rejimlərə qayıt</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="gameSection" class="hidden">
+            <div class="q-card p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-white font-bold text-lg">Mövzular</h2>
+                        <p class="text-slate-400 text-xs mt-0.5">Mövzunun adına toxunub aç/bağla • Yuxarıdakı axtarışla filtr et</p>
+                    </div>
+                    <span id="topicsCountBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 border border-slate-600 text-orange-400">6 mövzu</span>
+                </div>
+                <div id="topicsList" class="space-y-2.5"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="./data-questions.js"></script>
+    <script src="./data-topics.js"></script>
+    <script src="./shared.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js").catch(err => console.error(err));
+            });
+        }
+    </script>
 </body>
 </html>
