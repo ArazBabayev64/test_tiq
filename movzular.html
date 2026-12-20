@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="/test_tiq/manifest.json">
+  <title>Mövzular — test_tiq</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/test_tiq/shared.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="header-section sticky top-0 z-30 px-4 pt-4 pb-4 shadow-xl">
+    <div class="max-w-2xl mx-auto">
+      <h1 class="text-white font-bold text-xl sm:text-2xl tracking-tight mb-3">Avtovağzal st. A. Babayev</h1>
+      <div class="flex items-center gap-2 mb-3">
+        <input id="searchInput" type="text" placeholder="Mövzularda axtar: 308, SAT-ALİ, avtostop..." class="flex-1 bg-white text-gray-900 placeholder-gray-400 rounded-xl px-3.5 py-2.5 text-sm sm:text-base outline-none" autocomplete="off">
+        <button id="fontDecBtn" type="button" class="bg-[#111827] border border-gray-300 text-white rounded-xl px-3.5 py-2.5 font-medium shrink-0">A−</button>
+        <button id="fontIncBtn" type="button" class="bg-[#111827] border border-gray-300 text-white rounded-xl px-3.5 py-2.5 font-medium shrink-0">A+</button>
+      </div>
+      <nav class="grid grid-cols-4 gap-2">
+        <a href="/test_tiq/index.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Suallar (305)</a>
+        <a href="/test_tiq/viktorina.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Viktorina</a>
+        <a href="/test_tiq/movzular.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-white text-gray-900 border border-white text-center truncate">Mövzular</a>
+        <a href="/test_tiq/metro-xerite.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Bakı xəritəsi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 px-4 py-5 max-w-2xl w-full mx-auto">
+    <section id="gameSection" class="q-card p-4 sm:p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-white font-bold text-lg">Mövzular</h2>
+        <span id="topicsCountBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 border border-slate-600 text-orange-400">6 mövzu</span>
+      </div>
+      <div id="topicsList" class="space-y-2.5"></div>
+    </section>
+  </main>
+
+  <script src="/test_tiq/data-topics.js"></script>
+  <script src="/test_tiq/shared.js"></script>
+  <script>
+    const listEl = document.getElementById("topicsList");
+    const sInput = document.getElementById("searchInput");
+
+    function renderTopics(query = "") {
+      const q = query.trim().toLowerCase();
+      const source = Array.isArray(window.TOPICS_DATA) ? window.TOPICS_DATA : TOPICS_DATA;
+      const items = source.filter(t =>
+        !q || [t.title, t.lead || "", t.subHeading || "", ...(t.items || []), t.note || ""]
+          .join(" ")
+          .toLowerCase()
+          .includes(q)
+      );
+      document.getElementById("topicsCountBadge").textContent = `${items.length} mövzu`;
+      listEl.innerHTML = items.length
+        ? items.map(t => `
+            <details class="bg-slate-900/85 border border-slate-700 border-l-4 border-l-orange-500 rounded-xl p-3.5" ${q ? "open" : ""}>
+              <summary class="cursor-pointer font-bold text-white">${highlightSearchTerm(t.title, query)}</summary>
+              ${t.lead ? `<p class="text-slate-300 mt-2.5 leading-relaxed">${highlightSearchTerm(t.lead, query)}</p>` : ""}
+              ${t.subHeading ? `<div class="topic-sub text-orange-300 font-semibold mt-2.5">${highlightSearchTerm(t.subHeading, query)}</div>` : ""}
+              ${t.items?.length ? `<ol class="list-decimal pl-5 mt-2 space-y-1.5 text-slate-200 leading-relaxed">${t.items.map(i => `<li>${highlightSearchTerm(i, query)}</li>`).join("")}</ol>` : ""}
+              ${t.note ? `<div class="topic-note mt-2.5 p-2.5 rounded-lg bg-slate-800/90 text-slate-300 leading-relaxed">${highlightSearchTerm(t.note, query)}</div>` : ""}
+            </details>
+          `).join("")
+        : `<div class="text-center py-8 text-slate-400 bg-slate-900/60 rounded-xl border border-slate-700">Axtarışa uyğun mövzu tapılmadı.</div>`;
+    }
+
+    sInput.addEventListener("input", e => renderTopics(e.target.value));
+    renderTopics();
+  </script>
+</body>
+</html>
