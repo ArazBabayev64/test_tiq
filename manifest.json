@@ -1,25 +1,11 @@
 {
-  "id": "/test_tiq/",
-  "name": "Avtovağzal st. — Metro Test və Mövzular",
-  "short_name": "test_tiq",
-  "description": "Bakı Metropoliteni işarəvermə, tunelə keçid, ƏM və YTX üzrə 305 sual, viktorina və mövzular.",
-  "start_url": "/test_tiq/index.html",
-  "scope": "/test_tiq/",
+  "name": "Avtovağzal st. A. Babayev",
+  "short_name": "Avtovağzal Test",
+  "description": "Bakı Metropoliteni 305 sual, viktorina və mövzular",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#0f172a",
   "theme_color": "#111827",
-  "lang": "az",
-  "icons": [
-    {
-      "src": "/test_tiq/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/test_tiq/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
+  "icons": []
 }
