@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="/test_tiq/manifest.json">
+  <title>Viktorina — test_tiq</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/test_tiq/shared.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="header-section sticky top-0 z-30 px-4 pt-4 pb-4 shadow-xl">
+    <div class="max-w-2xl mx-auto">
+      <h1 class="text-white font-bold text-xl sm:text-2xl tracking-tight mb-3">Avtovağzal st. A. Babayev</h1>
+      <div class="flex items-center justify-end gap-2 mb-3">
+        <button id="fontDecBtn" type="button" class="bg-[#111827] border border-gray-300 text-white rounded-xl px-3.5 py-2 font-medium">A−</button>
+        <button id="fontIncBtn" type="button" class="bg-[#111827] border border-gray-300 text-white rounded-xl px-3.5 py-2 font-medium">A+</button>
+      </div>
+      <nav class="grid grid-cols-4 gap-2">
+        <a href="/test_tiq/index.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Suallar (305)</a>
+        <a href="/test_tiq/viktorina.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-white text-gray-900 border border-white text-center truncate">Viktorina</a>
+        <a href="/test_tiq/movzular.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Mövzular</a>
+        <a href="/test_tiq/metro-xerite.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Bakı xəritəsi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 px-4 py-5 max-w-2xl w-full mx-auto">
+    <div id="setupBox" class="q-card p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-white font-bold text-lg">Viktorina</h2>
+          <p id="statsLine" class="text-slate-400 text-xs mt-0.5">Rekord: 0 xal • Səhv: 0</p>
+        </div>
+        <button id="soundBtn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-800 border border-slate-600 text-white">🔊 Səs: ON</button>
+      </div>
+      <select id="catSelect" class="w-full bg-slate-900 text-white border border-slate-600 rounded-xl px-3.5 py-2.5 text-sm">
+        <option value="all">Bütün suallar (1–305)</option>
+        <option value="signalling">İşarəvermə (1–180)</option>
+        <option value="tunnel_safety">Tunelə keçid, ƏM və YTX (181–305)</option>
+      </select>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="start20Btn" type="button" class="py-3.5 rounded-xl bg-orange-500 text-white font-semibold">Təsadüfi 20 sual</button>
+        <button id="startWrongBtn" type="button" class="py-3.5 rounded-xl bg-slate-800 border border-slate-600 text-white font-semibold">Səhv etdiklərim</button>
+      </div>
+    </div>
+
+    <div id="playBox" class="hidden q-card p-5 space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span id="progText" class="text-slate-300 font-semibold">1 / 20</span>
+        <span id="livesText" class="text-red-400 font-bold">♥♥♥</span>
+        <span id="scoreText" class="text-orange-400 font-bold">0 xal</span>
+      </div>
+      <h2 id="qText" class="text-white font-semibold leading-relaxed"></h2>
+      <div id="optsBox" class="flex flex-col gap-2.5"></div>
+      <div id="fbBox" class="hidden p-3 rounded-xl bg-slate-900 border border-slate-700 text-sm"></div>
+      <button id="nextBtn" type="button" class="hidden w-full py-3 rounded-xl bg-orange-500 text-white font-semibold">Növbəti →</button>
+    </div>
+  </main>
+
+  <script src="/test_tiq/data-questions.js"></script>
+  <script src="/test_tiq/shared.js"></script>
+  <script>
+    let soundOn = localStorage.getItem(STORAGE_KEY_SOUND) !== "0";
+    let list = [], idx = 0, score = 0, lives = 3, answered = false;
+    const soundBtn = document.getElementById("soundBtn");
+    const sourceQuestions = Array.isArray(window.questionsData) ? window.questionsData : [];
+
+    function refreshStats() {
+      const best = getBestScore();
+      document.getElementById("statsLine").textContent = `Rekord: ${best} xal (${getRank(best)}) • Səhv: ${getWrongIds().length}`;
+      soundBtn.textContent = soundOn ? "🔊 Səs: ON" : "🔇 Səs: OFF";
+    }
+
+    soundBtn.addEventListener("click", () => {
+      soundOn = !soundOn;
+      localStorage.setItem(STORAGE_KEY_SOUND, soundOn ? "1" : "0");
+      refreshStats();
+    });
+
+    function beep(freq) {
+      if (!soundOn) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      osc.frequency.value = freq;
+      osc.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.14);
+    }
+
+    function startQuiz(items) {
+      if (!items.length) return;
+      list = items;
+      idx = 0;
+      score = 0;
+      lives = 3;
+      document.getElementById("setupBox").classList.add("hidden");
+      document.getElementById("playBox").classList.remove("hidden");
+      showQuestion();
+    }
+
+    function showQuestion() {
+      answered = false;
+      const item = list[idx];
+      document.getElementById("progText").textContent = `${idx + 1} / ${list.length}`;
+      document.getElementById("livesText").textContent = "♥".repeat(lives) + "♡".repeat(3 - lives);
+      document.getElementById("scoreText").textContent = `${score} xal`;
+      document.getElementById("qText").innerHTML = highlightSearchTerm(`#${item.id}. ${item.q}`, "");
+      document.getElementById("fbBox").classList.add("hidden");
+      document.getElementById("nextBtn").classList.add("hidden");
+      const opts = document.getElementById("optsBox");
+      opts.innerHTML = "";
+      item.o.forEach((text, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full text-left px-4 py-3 rounded-xl bg-slate-800 border border-slate-600 text-slate-100";
+        btn.innerHTML = `<strong>${LETTERS[i]}.</strong> ${highlightSearchTerm(text, "")}`;
+        btn.onclick = () => pickAnswer(LETTERS[i], btn);
+        opts.appendChild(btn);
+      });
+    }
+
+    function pickAnswer(letter, btn) {
+      if (answered) return;
+      answered = true;
+      const item = list[idx];
+      const ok = letter === item.a;
+      const fb = document.getElementById("fbBox");
+      fb.classList.remove("hidden");
+      if (ok) {
+        score += 10;
+        removeWrongId(item.id);
+        beep(784);
+        btn.className = "w-full text-left px-4 py-3 rounded-xl bg-green-900/50 border border-green-500 text-green-100";
+        fb.innerHTML = `<strong class="text-green-400">Düzgün! (+10)</strong>`;
+      } else {
+        lives--;
+        addWrongId(item.id);
+        beep(200);
+        btn.className = "w-full text-left px-4 py-3 rounded-xl bg-red-900/50 border border-red-500 text-red-100";
+        fb.innerHTML = `<strong class="text-red-400">Səhv.</strong> Cavab: <strong>${item.a}</strong>`;
+      }
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = (lives <= 0 || idx >= list.length - 1) ? "Bitir →" : "Növbəti →";
+      nextBtn.classList.remove("hidden");
+    }
+
+    document.getElementById("nextBtn").onclick = () => {
+      if (lives <= 0 || idx >= list.length - 1) {
+        saveBestScore(score);
+        document.getElementById("playBox").classList.add("hidden");
+        document.getElementById("setupBox").classList.remove("hidden");
+        refreshStats();
+      } else {
+        idx++;
+        showQuestion();
+      }
+    };
+
+    document.getElementById("start20Btn").onclick = () => {
+      const cat = document.getElementById("catSelect").value;
+      const pool = cat === "all" ? [...sourceQuestions] : sourceQuestions.filter(q => q.cat === cat);
+      startQuiz(pool.sort(() => Math.random() - 0.5).slice(0, 20));
+    };
+
+    document.getElementById("startWrongBtn").onclick = () => {
+      const ids = getWrongIds();
+      startQuiz(sourceQuestions.filter(q => ids.includes(q.id)));
+    };
+
+    refreshStats();
+  </script>
+</body>
+</html>
