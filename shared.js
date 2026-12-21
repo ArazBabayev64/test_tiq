@@ -80,10 +80,12 @@
     });
 
     function getRank(points) {
-        if (points >= 600) return "Baş dispetçer";
-        if (points >= 300) return "Maşinist";
-        if (points >= 100) return "Maşinist köməkçisi";
-        return "Stajçı";
+        if (points >= 1200) return "H";
+        if (points >= 900) return "HS";
+        if (points >= 650) return "HSRM";
+        if (points >= 450) return "HSMM";
+        if (points >= 250) return "HSM";
+        return "HSPN";
     }
     function getBestScore() {
         try {
@@ -549,6 +551,7 @@
     }
     document.getElementById("startAllBtn")?.addEventListener("click", () => startQuiz(getQuizPoolByCategory()));
     document.getElementById("startRandom20Btn")?.addEventListener("click", () => startQuiz(shuffleArray(getQuizPoolByCategory()).slice(0, 20)));
+    document.getElementById("startRandom100Btn")?.addEventListener("click", () => startQuiz(shuffleArray(getQuizPoolByCategory()).slice(0, 100)));
     document.getElementById("startWrongBtn")?.addEventListener("click", () => {
         const wrongIds = getWrongIds();
         startQuiz(questionsData.filter(item => wrongIds.includes(item.id)));
