@@ -1,7 +1,11 @@
-const CACHE_NAME = "avtovagzal-test-v6";
+const CACHE_NAME = "avtovagzal-test-v7";
 const ASSETS = [
   "./",
   "./index.html",
+  "./viktorina.html",
+  "./movzular.html",
+  "./suretler.html",
+  "./metro-xerite.html",
   "./shared.css",
   "./shared.js",
   "./data-questions.js",
