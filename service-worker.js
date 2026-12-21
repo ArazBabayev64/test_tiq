@@ -1,4 +1,4 @@
-const CACHE_NAME = "avtovagzal-test-v3";
+const CACHE_NAME = "avtovagzal-test-v4";
 const ASSETS = [
   "./",
   "./index.html",
