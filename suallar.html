@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suallar — Avtovağzal st. A. Babayev</title>
+  <link rel="stylesheet" href="./shared.css" />
+  <style>
+    :root {
+      --qa-font-scale: 1rem;
+    }
+
+    body {
+      background: #0b111e;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 16px;
+    }
+
+    .qa-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .qa-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .qa-title {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .qa-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .qa-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f97316;
+    }
+
+    .qa-nav a,
+    .qa-btn {
+      background: #141c2b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 8px 14px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .qa-nav a.active {
+      background: #f97316;
+      border-color: #f97316;
+      color: #0b111e;
+      font-weight: 700;
+    }
+
+    .qa-filters {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .qa-input,
+    .qa-select {
+      background: #141c2b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+    }
+
+    .qa-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .qa-chip {
+      background: #141c2b;
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .qa-chip.active {
+      background: #f97316;
+      color: #0b111e;
+      border-color: #f97316;
+      font-weight: 700;
+    }
+
+    .qa-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .qa-card {
+      background: #141c2b;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 4px solid #f97316;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .qa-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: var(--qa-font-scale);
+      font-weight: 600;
+    }
+
+    .qa-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .qa-chevron {
+      color: #f97316;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .qa-card[open] .qa-chevron {
+      transform: rotate(180deg);
+    }
+
+    .qa-answer-box {
+      padding: 12px 16px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .qa-topic {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+
+    .qa-answer {
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.55);
+      color: #dcfce7;
+      font-size: var(--qa-font-scale);
+      line-height: 1.5;
+    }
+
+    .qa-pager {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .qa-page-btn {
+      background: #141c2b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .qa-page-btn.active {
+      background: #f97316;
+      color: #0b111e;
+      border-color: #f97316;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .qa-filters {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="qa-wrap">
+    <header class="qa-header">
+      <h1 class="qa-title">Avtovağzal st. A. Babayev</h1>
+      <div class="qa-controls">
+        <button type="button" class="qa-btn" id="fontDec">A-</button>
+        <button type="button" class="qa-btn" id="fontInc">A+</button>
+      </div>
+    </header>
+
+    <nav class="qa-nav">
+      <a href="./suallar.html" class="active">Suallar</a>
+      <a href="./viktorina.html">Viktorina</a>
+      <a href="./movzular.html">Mövzular</a>
+      <a href="./index.html">Ana səhifə</a>
+    </nav>
+
+    <div class="qa-filters">
+      <input id="qaSearch" class="qa-input" type="search" placeholder="Axtar: sürət, svetofor, ALİ, tunel..." />
+      <select id="qaTopicSelect" class="qa-select"></select>
+    </div>
+
+    <div id="qaChips" class="qa-chips"></div>
+
+    <div class="qa-meta-bar">
+      <span id="qaHint">Sualın adına toxunun, düzgün cavab açılsın.</span>
+      <span id="qaStats"></span>
+    </div>
+
+    <main id="qaList"></main>
+    <div id="qaPager" class="qa-pager"></div>
+  </div>
+
+  <script src="./shared.js"></script>
+  <script>
+    (function () {
+      const PAGE_SIZE = 50;
+      const state = {
+        topic: "ALL",
+        search: "",
+        page: 1,
+        fontPx: 16
+      };
+
+      const questions = Array.isArray(window.QUESTIONS_DATA) ? window.QUESTIONS_DATA : [];
+      const topics = Array.from(new Set(questions.map((q) => q.topic).filter(Boolean)));
+
+      const listEl = document.getElementById("qaList");
+      const pagerEl = document.getElementById("qaPager");
+      const statsEl = document.getElementById("qaStats");
+      const selectEl = document.getElementById("qaTopicSelect");
+      const chipsEl = document.getElementById("qaChips");
+      const searchEl = document.getElementById("qaSearch");
+
+      function getAnswerText(item) {
+        if (typeof item.answer === "number" && Array.isArray(item.options)) {
+          return item.options[item.answer] || "";
+        }
+        return item.a || item.correct || "";
+      }
+
+      function getFiltered() {
+        const term = state.search.trim().toLowerCase();
+        return questions.filter((item) => {
+          const topicOk = state.topic === "ALL" || item.topic === state.topic;
+          if (!topicOk) return false;
+          if (!term) return true;
+          const ans = getAnswerText(item).toLowerCase();
+          return item.q.toLowerCase().includes(term) || ans.includes(term);
+        });
+      }
+
+      function renderTopicControls() {
+        selectEl.innerHTML =
+          `<option value="ALL">Hamısı (${questions.length})</option>` +
+          topics.map((t) => `<option value="${t}">${t}</option>`).join("");
+        selectEl.value = state.topic;
+
+        const allChip = `<button type="button" class="qa-chip ${state.topic === "ALL" ? "active" : ""}" data-topic="ALL">Hamısı (${questions.length})</button>`;
+        const topicChips = topics
+          .map((t) => {
+            const count = questions.filter((q) => q.topic === t).length;
+            const cls = state.topic === t ? "qa-chip active" : "qa-chip";
+            return `<button type="button" class="qa-chip ${cls}" data-topic="${t}">${t} (${count})</button>`;
+          })
+          .join("");
+        chipsEl.innerHTML = allChip + topicChips;
+      }
+
+      function render() {
+        const filtered = getFiltered();
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (state.page > totalPages) state.page = totalPages;
+
+        const start = (state.page - 1) * PAGE_SIZE;
+        const slice = filtered.slice(start, start + PAGE_SIZE);
+
+        statsEl.textContent = `${filtered.length} sual · Səhifə ${state.page}/${totalPages}`;
+
+        if (!slice.length) {
+          listEl.innerHTML = `<div class="qa-card"><div class="qa-answer-box">Uyğun sual tapılmadı.</div></div>`;
+        } else {
+          listEl.innerHTML = slice
+            .map((item) => `
+              <details class="qa-card">
+                <summary class="qa-summary">
+                  <span>${item.id}. ${item.q}</span>
+                  <span class="qa-chevron">▾</span>
+                </summary>
+                <div class="qa-answer-box">
+                  <div class="qa-topic">${item.topic || ""}</div>
+                  <div class="qa-answer">${getAnswerText(item)}</div>
+                </div>
+              </details>
+            `)
+            .join("");
+        }
+
+        pagerEl.innerHTML = Array.from({ length: totalPages }, (_, i) => {
+          const p = i + 1;
+          const from = (p - 1) * PAGE_SIZE + 1;
+          const to = Math.min(p * PAGE_SIZE, filtered.length);
+          const cls = p === state.page ? "qa-page-btn active" : "qa-page-btn";
+          return `<button type="button" class="${cls}" data-page="${p}">${from}–${to}</button>`;
+        }).join("");
+      }
+
+      function setTopic(nextTopic) {
+        state.topic = nextTopic;
+        state.page = 1;
+        renderTopicControls();
+        render();
+      }
+
+      selectEl.addEventListener("change", (e) => setTopic(e.target.value));
+      chipsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-topic]");
+        if (btn) setTopic(btn.dataset.topic);
+      });
+      pagerEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-page]");
+        if (btn) {
+          state.page = Number(btn.dataset.page);
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+      searchEl.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        state.page = 1;
+        render();
+      });
+
+      document.getElementById("fontInc").addEventListener("click", () => {
+        state.fontPx = Math.min(22, state.fontPx + 1);
+        document.documentElement.style.setProperty("--qa-font-scale", state.fontPx + "px");
+      });
+      document.getElementById("fontDec").addEventListener("click", () => {
+        state.fontPx = Math.max(13, state.fontPx - 1);
+        document.documentElement.style.setProperty("--qa-font-scale", state.fontPx + "px");
+      });
+
+      renderTopicControls();
+      render();
+    })();
+  </script>
+</body>
+</html>
