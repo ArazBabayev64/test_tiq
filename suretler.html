@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="/test_tiq/manifest.json">
+  <title>Sürətlər — test_tiq</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/test_tiq/shared.css">
+  <style>
+    #speedList h2 { font-size: 1em !important; }
+    #speedList p, #speedList li { font-size: 0.9em !important; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="header-section sticky top-0 z-30 px-4 pt-4 pb-4 shadow-xl">
+    <div class="max-w-2xl mx-auto">
+      <h1 class="text-white font-bold text-xl sm:text-2xl tracking-tight mb-3">Avtovağzal st. A. Babayev</h1>
+      <div class="flex items-center gap-2 mb-3">
+        <input id="speedSearch" type="text" placeholder="Sürətlərdə axtar: 35, ALİ, manevr, depo..." class="flex-1 bg-white text-gray-900 placeholder-gray-400 rounded-xl px-3.5 py-2.5 text-sm sm:text-base outline-none" autocomplete="off">
+        <button id="fontDecBtn" type="button" class="bg-[#111827] border border-gray-300 text-white rounded-xl px-3.5 py-2.5 font-medium shrink-0">A−</button>
+        <button id="fontIncBtn" type="button" class="bg-[#111827] border border-gray-300 text-white rounded-xl px-3.5 py-2.5 font-medium shrink-0">A+</button>
+      </div>
+      <nav class="grid grid-cols-5 gap-1.5">
+        <a href="/test_tiq/index.html" class="rounded-full py-2.5 px-1 font-semibold text-[11px] sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Suallar</a>
+        <a href="/test_tiq/viktorina.html" class="rounded-full py-2.5 px-1 font-semibold text-[11px] sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Viktorina</a>
+        <a href="/test_tiq/movzular.html" class="rounded-full py-2.5 px-1 font-semibold text-[11px] sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Mövzular</a>
+        <a href="/test_tiq/suretler.html" class="rounded-full py-2.5 px-1 font-semibold text-[11px] sm:text-sm bg-white text-gray-900 border border-white text-center truncate">Sürətlər</a>
+        <a href="/test_tiq/metro-xerite.html" class="rounded-full py-2.5 px-1 font-semibold text-[11px] sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Xəritə</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 px-4 py-5 max-w-2xl w-full mx-auto space-y-3">
+    <div id="speedChips" class="flex flex-wrap gap-1.5"></div>
+    <section id="speedList" class="space-y-3"></section>
+  </main>
+
+  <script src="/test_tiq/data-topics.js"></script>
+  <script>
+    (function () {
+      const source = Array.isArray(window.TOPICS_DATA) ? window.TOPICS_DATA : [];
+      const speedTopics = source.filter(t => (t.title || "").toLowerCase().includes("sürətlər"));
+      const listEl = document.getElementById("speedList");
+      const chipsEl = document.getElementById("speedChips");
+      const searchEl = document.getElementById("speedSearch");
+
+      const SPEEDS = ["", "35 km/saat", "25 km/saat", "20 km/saat", "15 km/saat", "10 km/saat", "5 km/saat", "3 km/saat"];
+      let activeSpeed = "";
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function highlight(text, query) {
+        const escaped = escapeHtml(text);
+        if (!query) return escaped.replace(/(\d+(?:[.,]\d+)?)/g, '<span class="num-highlight">$1</span>');
+        const safe = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp(`(${safe})`, "gi");
+        return escaped.split(/(\d+(?:[.,]\d+)?)/g).map(part => {
+          if (/^\d+(?:[.,]\d+)?$/.test(part)) {
+            return `<span class="num-highlight">${part.replace(regex, '<mark class="search-mark">$1</mark>')}</span>`;
+          }
+          return part.replace(regex, '<mark class="search-mark">$1</mark>');
+        }).join("");
+      }
+
+      function renderChips() {
+        chipsEl.innerHTML = SPEEDS.map(sp => {
+          const active = activeSpeed === sp;
+          return `<button type="button" data-speed="${escapeHtml(sp)}" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+            active ? "bg-orange-500 text-white border-orange-500" : "bg-slate-800 text-slate-300 border-slate-600"
+          }">${escapeHtml(sp || "Hamısı")}</button>`;
+        }).join("");
+        chipsEl.querySelectorAll("button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeSpeed = btn.dataset.speed || "";
+            renderChips();
+            renderList();
+          });
+        });
+      }
+
+      function renderList() {
+        const q = (searchEl.value || "").trim();
+        const lower = q.toLowerCase();
+        const html = speedTopics.map(topic => {
+          const items = (topic.items || []).filter(item => {
+            const matchSp = !activeSpeed || item.startsWith(activeSpeed);
+            const matchQ = !lower || item.toLowerCase().includes(lower) || (topic.title || "").toLowerCase().includes(lower);
+            return matchSp && matchQ;
+          });
+          if (!items.length) return "";
+          return `
+            <div class="q-card p-4 sm:p-5 space-y-2.5">
+              <h2 class="text-white font-bold">${highlight(topic.title, q)}</h2>
+              ${topic.lead ? `<p class="text-slate-400 leading-relaxed">${highlight(topic.lead, q)}</p>` : ""}
+              <ul class="space-y-2 text-slate-200 leading-relaxed">
+                ${items.map(i => `<li class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-700/70">${highlight(i, q)}</li>`).join("")}
+              </ul>
+            </div>
+          `;
+        }).join("");
+        listEl.innerHTML = html || '<div class="text-center py-8 text-slate-400 bg-slate-900/60 rounded-xl border border-slate-700">Uyğun bənd tapılmadı.</div>';
+      }
+
+      searchEl.addEventListener("input", renderList);
+
+      let fontSize = 15;
+      document.getElementById("fontDecBtn").addEventListener("click", () => {
+        if (fontSize > 12) { fontSize--; document.documentElement.style.setProperty("--app-font-size", fontSize + "px"); }
+      });
+      document.getElementById("fontIncBtn").addEventListener("click", () => {
+        if (fontSize < 22) { fontSize++; document.documentElement.style.setProperty("--app-font-size", fontSize + "px"); }
+      });
+
+      renderChips();
+      renderList();
+    })();
+  </script>
+</body>
+</html>
