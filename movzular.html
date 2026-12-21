@@ -8,7 +8,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="/test_tiq/shared.css">
   <style>
-    /* A+ / A- düymələri mövzuların yazısına da təsir etsin */
     #topicsList summary { font-size: 1em !important; }
     #topicsList details > p,
     #topicsList details > ol,
@@ -24,11 +23,12 @@
         <button id="fontDecBtn" type="button" class="bg-[#111827] border border-gray-300 text-white rounded-xl px-3.5 py-2.5 font-medium shrink-0">A−</button>
         <button id="fontIncBtn" type="button" class="bg-[#111827] border border-gray-300 text-white rounded-xl px-3.5 py-2.5 font-medium shrink-0">A+</button>
       </div>
-      <nav class="grid grid-cols-4 gap-2">
-        <a href="/test_tiq/index.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Suallar (305)</a>
-        <a href="/test_tiq/viktorina.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Viktorina</a>
-        <a href="/test_tiq/movzular.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-white text-gray-900 border border-white text-center truncate">Mövzular</a>
-        <a href="/test_tiq/metro-xerite.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Bakı xəritəsi</a>
+      <nav class="grid grid-cols-5 gap-1.5">
+        <a href="/test_tiq/index.html" class="rounded-full py-2.5 px-1 font-semibold text-[11px] sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Suallar</a>
+        <a href="/test_tiq/viktorina.html" class="rounded-full py-2.5 px-1 font-semibold text-[11px] sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Viktorina</a>
+        <a href="/test_tiq/movzular.html" class="rounded-full py-2.5 px-1 font-semibold text-[11px] sm:text-sm bg-white text-gray-900 border border-white text-center truncate">Mövzular</a>
+        <a href="/test_tiq/suretler.html" class="rounded-full py-2.5 px-1 font-semibold text-[11px] sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Sürətlər</a>
+        <a href="/test_tiq/metro-xerite.html" class="rounded-full py-2.5 px-1 font-semibold text-[11px] sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Xəritə</a>
       </nav>
     </div>
   </header>
@@ -37,13 +37,12 @@
     <section id="gameSection" class="q-card p-4 sm:p-5 space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="text-white font-bold text-lg">Mövzular</h2>
-        <span id="topicsCountBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 border border-slate-600 text-orange-400">6 mövzu</span>
+        <span id="topicsCountBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 border border-slate-600 text-orange-400">8 mövzu</span>
       </div>
       <div id="topicsList" class="space-y-2.5"></div>
     </section>
   </main>
 
-  <!-- Mövzuların göstərilməsi, axtarış və A+/A- shared.js tərəfindən idarə olunur -->
   <script src="/test_tiq/data-topics.js"></script>
   <script src="/test_tiq/shared.js"></script>
 </body>
