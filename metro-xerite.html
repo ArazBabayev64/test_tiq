@@ -1,50 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="az">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="/test_tiq/manifest.json">
-  <title>Bakı metro xəritəsi — test_tiq</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="/test_tiq/shared.css">
+<meta charset="utf-8">
+<title>Bakı metrosu — interaktiv xəritə</title>
+<meta name="claude:search" content="Bakı metrosunun interaktiv xətt xəritəsi. Qırmızı, Yaşıl və Bənövşəyi xətlərin stansiyalarına toxunub açılış ilini və stansiyanın memarlarını görmək olar. Metro sxemi, stansiya siyahısı.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#FBFAF7;--card:#fff;--ink:#1B2A41;--mut:#4A5568;--bd:#DDD8CC;--r:#C62828;--g:#2E7D32;--p:#7B1FA2;--onc:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181F;--card:#1E242E;--ink:#EEF1F6;--mut:#AAB4C3;--bd:#333C4A;--r:#EF5350;--g:#66BB6A;--p:#BA68C8;--onc:#14181F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181F;--card:#1E242E;--ink:#EEF1F6;--mut:#AAB4C3;--bd:#333C4A;--r:#EF5350;--g:#66BB6A;--p:#BA68C8;--onc:#14181F;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:28px;line-height:1.15;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:15px}
+.stats{display:flex;gap:8px;margin-bottom:16px}
+.stats div{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:22px}
+.stats span{font-size:12px;color:var(--mut)}
+.chips{display:flex;gap:8px;margin-bottom:12px}
+.chips button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--c);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.chips button.on{background:var(--c);color:var(--onc)}
+.meta{color:var(--mut);font-size:13px;margin:0 0 8px}
+ol{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:6px 14px}
+li{position:relative}
+li::before{content:"";position:absolute;left:9px;width:5px;top:0;bottom:0;background:var(--lc)}
+li:first-child::before{top:50%}li:last-child::before{bottom:50%}
+.st{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:44px;background:none;border:0;padding:6px 0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.dot{width:23px;height:23px;box-sizing:border-box;border-radius:50%;border:5px solid var(--lc);background:var(--card);flex:none}
+.badge{margin-left:auto;font-size:11px;font-weight:600;color:var(--onc);background:var(--bc);border-radius:20px;padding:2px 8px}
+.info{display:none;margin:0 0 8px 37px;font-size:13px;color:var(--mut)}
+li.open .info{display:block}
+li.open .dot{background:var(--lc)}
+.note{margin-top:16px;font-size:12px;color:var(--mut)}
+</style>
 </head>
-<body class="min-h-screen flex flex-col">
-  <header class="header-section sticky top-0 z-30 px-4 pt-4 pb-4 shadow-xl">
-    <div class="max-w-2xl mx-auto">
-      <h1 class="text-white font-bold text-xl sm:text-2xl tracking-tight mb-3">Avtovağzal st. A. Babayev</h1>
-      <div class="flex items-center justify-end gap-2 mb-3">
-        <button id="fontDecBtn" type="button" class="bg-[#111827] border border-gray-300 text-white rounded-xl px-3.5 py-2 font-medium">A−</button>
-        <button id="fontIncBtn" type="button" class="bg-[#111827] border border-gray-300 text-white rounded-xl px-3.5 py-2 font-medium">A+</button>
-      </div>
-      <nav class="grid grid-cols-4 gap-2">
-        <a href="/test_tiq/index.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Suallar (305)</a>
-        <a href="/test_tiq/viktorina.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Viktorina</a>
-        <a href="/test_tiq/movzular.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-transparent text-white border border-white/80 text-center truncate">Mövzular</a>
-        <a href="/test_tiq/metro-xerite.html" class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm bg-white text-gray-900 border border-white text-center truncate">Bakı xəritəsi</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="flex-1 px-4 py-5 max-w-2xl w-full mx-auto">
-    <section class="q-card p-4 sm:p-5 space-y-3">
-      <h2 class="text-white font-bold text-lg">Bakı Metropoliteni — Xətlər və Keçidlər</h2>
-      <p class="text-slate-300 text-sm leading-relaxed">
-        Avtovağzal stansiyası Bənövşəyi xəttdə yerləşir; 28 May keçid qovşağı isə Qırmızı və Yaşıl xətləri birləşdirir.
-      </p>
-      <div class="space-y-2.5 text-sm">
-        <div class="p-3 rounded-xl bg-slate-900/85 border border-red-500/60">
-          <strong class="text-red-400">Qırmızı xətt:</strong> İçərişəhər — Sahil — 28 May — Gənclik — Nərimanov — Bakmil — Ulduz — Koroğlu — Qara Qarayev — Neftçilər — Xalqlar Dostluğu — Əhmədli — Həzi Aslanov.
-        </div>
-        <div class="p-3 rounded-xl bg-slate-900/85 border border-emerald-500/60">
-          <strong class="text-emerald-400">Yaşıl xətt:</strong> Dərnəgül — Azadlıq prospekti — Nəsimi — Memar Əcəmi — 20 Yanvar — İnşaatçılar — Elmlər Akademiyası — Nizami — 28 May — Xətai.
-        </div>
-        <div class="p-3 rounded-xl bg-slate-900/85 border border-purple-500/60">
-          <strong class="text-purple-400">Bənövşəyi xətt:</strong> Xocəsən — Avtovağzal — Memar Əcəmi-2 — 8 Noyabr.
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script src="/test_tiq/shared.js"></script>
+<body>
+<main>
+<h1>Bakı metrosu</h1>
+<p class="sub">Xətt seçin, stansiyaya toxunub açılış ilini və memarlarını görün.</p>
+<div class="stats"><div><b>27</b><span>stansiya</span></div><div><b>40,7 km</b><span>ümumi uzunluq</span></div><div><b>1967</b><span>ilk açılış</span></div></div>
+<div class="chips" id="chips"></div>
+<p class="meta" id="meta"></p>
+<ol id="list"></ol>
+<p class="note">Mənbələr: Vikipediya və Bakı Metropoliteninin rəsmi saytı (metro.gov.az). Memar adları həmin saytın ingilis dilli səhifələrindən götürülüb, yazılışı fərqli ola bilər. Nəsimi və Xocəsən stansiyaları üçün memar məlumatı tapılmadı. Nizami, Azadlıq prospekti və Avtovağzal haqqında məlumatlar əlavə təqdim olunub. 2026-cı ilin avqustundan Qırmızı və Yaşıl xətlərin ayrılması işləri gedir və həmin müddətdə 28 May ilə Nizami arasında birbaşa qatar əlaqəsi olmur (1news.az, 14 avqust 2026).</p>
+</main>
+<script>
+var L={
+red:{n:'Qırmızı',c:'var(--r)',info:'13 stansiya · 20,1 km · 1967',s:[
+['Həzi Aslanov',2002,0,0,['Rasim Əliyev','Akif Abdullayev','N. Vəliyev','Konstantin Sençixin']],
+['Əhmədli',1989,0,0,['«Bakumetro project» İnstitutu']],
+['Xalqlar Dostluğu',1989,0,0,['Rasim Əliyev','Akif Abdullayev']],
+['Neftçilər',1972,0,0,['Z. Ə. İsmayılov','F. Leontyev']],
+['Qara Qarayev',1972,0,0,['Hənifə Əsgərov','Əsgər Hüseynov']],
+['Koroğlu',1972,0,0,['Həsənağa Məcidov'],'Anton Müller, Valter Höffelner'],
+['Ulduz',1970,0,0,['Ənvər Qasımzadə','E. Kanusov']],
+['Bakmil',1979,0,0,['Konstantin Sençixin','Boris Potapov']],
+['Nəriman Nərimanov',1967,0,0,['Mikayıl Hüseynov','Telman Zeynalov','Xəlil Əliyev']],
+['Gənclik',1967,0,0,['Konstantin Sençixin','Rasim Xalafov']],
+['28 May',1967,'green','Yaşıl xəttə keçid',['Y. G. Hacıyev','Ş. S. Quliyev']],
+['Sahil',1967,0,0,['A. Surkin','Xəlil Əliyev']],
+['İçərişəhər',1967,0,0,['Y. Qədimov','T. Xanlarov','Ş. Zeynalova','Y. Kozlov']]]},
+green:{n:'Yaşıl',c:'var(--g)',info:'10 stansiya + 28 May · 14,5 km · 1976',s:[
+['Xətai',1968,0,0,['Konstantin Sençixin','Natiq Vəliyev']],
+['Cəfər Cabbarlı',1993,0,0,['S. Qədimova','Xanlar Əhmədov']],
+['28 May',1967,'red','Qırmızı xəttə keçid',['Y. G. Hacıyev','Ş. S. Quliyev']],
+['Nizami',1976,0,0,['Mikayıl Hüseynov (akademik)']],
+['Elmlər Akademiyası',1985,0,0,['Mikayıl Hüseynov','Hacıbala Rəcəbov']],
+['İnşaatçılar',1985,0,0,['Zeynəb Quliyeva','Oqtay Şıxəliyev']],
+['20 Yanvar',1985,0,0,['Konstantin Sençixin','Hüseynağa Hüseynov (rəssam)','Şükür Abbasov']],
+['Memar Əcəmi',1985,'purple','Bənövşəyi xəttə keçid',['Talat Xanlarov','Oqtay Şıxəliyev']],
+['Nəsimi',2008,0,0,[]],
+['Azadlıq prospekti',2009,0,0,['Elbay Qasımzadə','Maqsud Məmmədov','Zaur Qurbanəliyev']],
+['Dərnəgül',2011,0,0,['Cahangir Sadıxov','Kamran Sultanov','Zaur Qurbanəliyev']]]},
+purple:{n:'Bənövşəyi',c:'var(--p)',info:'4 stansiya · 6,1 km · 2016',s:[
+['Memar Əcəmi-2',2016,'green','Yaşıl xəttə keçid',['Cahangir Sadıxov','Zaur Qurbanəliyev']],
+['Avtovağzal',2016,0,0,[],0,['Tikintisinə 2009-cu ilin sentyabrında başlanılıb.','Layihə işləri «Bakımetrolayihə» İnstitutu tərəfindən yerinə yetirilib.','Stansiya platformadan, 2 vestibüldən, 8 çıxışdan, havalandırma keçidindən və vestibüllərin üzərindəki iki piramidadan ibarətdir. Kompleksin ümumi uzunluğu təxminən 560 metrdir.','Platformanın uzunluğu 144 metrdir (Memar Əcəmi-2 ilə eynidir). Bu, əvvəlki stansiyalardakı 5 əvəzinə 7 vaqonun daxil olmasına imkan verir.','Stansiya və keçidlərdə müxtəlif hündürlüklü 20 eskalator, çıxışlarda isə 8 travelator var. Fiziki imkanları məhdud insanlar üçün lift quraşdırılıb.']],
+['8 Noyabr',2021,0,0,['Cahangir Sadıxov']],
+['Xocəsən',2022,0,0,[]]]}
+};
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function show(k){var d=L[k];document.getElementById('meta').textContent=d.n+' xətt: '+d.info;
+document.querySelectorAll('#chips button').forEach(function(b){b.className=b.dataset.l==k?'on':''});
+var ol=document.getElementById('list');ol.style.setProperty('--lc',d.c);ol.innerHTML='';
+d.s.forEach(function(x){var li=document.createElement('li');li.style.setProperty('--lc',d.c);
+var t=x[2]?'<span class="badge" style="--bc:'+L[x[2]].c+'">keçid</span>':'';
+var a=x[4];var h='Açılış ili: '+x[1];
+if(x[3])h+='<br>'+x[3];
+h+='<br>'+(a.length?(a.length>1?'Memarlar':'Memar')+': '+esc(a.join(', ')):(x[6]?'':'Memar: məlumat tapılmadı'));
+if(x[5])h+='<br>Yenidənqurma: '+esc(x[5]);
+if(x[6])x[6].forEach(function(s){h+='<br>'+esc(s)});
+li.innerHTML='<button class="st" aria-expanded="false"><span class="dot"></span><span>'+esc(x[0])+'</span>'+t+'</button><div class="info">'+h+'</div>';
+var b=li.firstChild;b.onclick=function(){var o=li.classList.toggle('open');b.setAttribute('aria-expanded',o)};ol.appendChild(li)})}
+var ch=document.getElementById('chips');
+Object.keys(L).forEach(function(k){var b=document.createElement('button');b.dataset.l=k;b.textContent=L[k].n;b.style.setProperty('--c',L[k].c);b.onclick=function(){show(k)};ch.appendChild(b)});
+show('red');
+</script>
 </body>
 </html>
